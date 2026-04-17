@@ -1,0 +1,48 @@
+[package]
+name = "file-helper"
+version = "1.0.0"
+description = "文件批量处理工具"
+authors = ["maxl"]
+edition = "2021"
+
+[lib]
+name = "file_helper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { workspace = true }
+tauri-plugin-opener = { workspace = true }
+tauri-plugin-dialog = { workspace = true }
+tauri-plugin-fs = { workspace = true }
+tauri-plugin-store = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+calamine = { workspace = true }
+csv = { workspace = true }
+image = { workspace = true }
+zip = { workspace = true }
+md-5 = { workspace = true }
+base64 = { workspace = true }
+encoding_rs = { workspace = true }
+chrono = { workspace = true }
+walkdir = { workspace = true }
+regex = { workspace = true }
+log = { workspace = true }
+flexi_logger = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+sysinfo = { workspace = true }
+file-helper-logging = { workspace = true }
+rust_xlsxwriter = { workspace = true }
+fontdue = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.48", features = [
+    "Win32_System_IO",
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Registry"
+] }

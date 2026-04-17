@@ -1,0 +1,13 @@
+[package]
+name = "license-gen"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "license-gen"
+path = "src/main.rs"
+
+[dependencies]
+md-5 = "0.10"
+base64 = "0.22"
+chrono = "0.4"

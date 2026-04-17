@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文件批量处理工具 - 需求文档</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 1100px; margin: 0 auto; padding: 30px 20px; line-height: 1.6; color: #333; }
+  h1 { font-size: 28px; border-bottom: 3px solid #409eff; padding-bottom: 12px; margin-bottom: 24px; color: #1a1a1a; }
+  h2 { font-size: 20px; color: #2c3e50; border-left: 4px solid #409eff; padding-left: 12px; margin-top: 36px; }
+  h3 { font-size: 16px; color: #409eff; margin-top: 20px; }
+  p { margin: 12px 0; }
+  ul, ol { margin: 10px 0; padding-left: 28px; }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  th { background: #409eff; color: white; padding: 12px 10px; text-align: left; font-weight: 600; }
+  td { padding: 10px; border: 1px solid #e4e7ed; }
+  tr:nth-child(even) { background: #f5f7fa; }
+  tr:hover { background: #ecf5ff; }
+  code { background: #f5f7fa; padding: 2px 6px; border-radius: 3px; font-family: 'Consolas', monospace; color: #e74c3c; }
+  pre { background: #282c34; color: #abb2bf; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-left: 8px; }
+  .tag-primary { background: #409eff; color: white; }
+  .tag-success { background: #67c23a; color: white; }
+  .tag-warning { background: #e6a23c; color: white; }
+  .tag-info { background: #909399; color: white; }
+  .section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+  .badge-basic { background: #ecf5ff; color: #409eff; }
+  .badge-premium { background: #f0f9eb; color: #67c23a; }
+  hr { border: none; border-top: 1px solid #e4e7ed; margin: 24px 0; }
+  .note { background: #fdf6ec; border-left: 4px solid #e6a23c; padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+  .info-box { background: #ecf5ff; border-left: 4px solid #409eff; padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+</style>
+</head>
+<body>
+
+<h1>📁 文件批量处理工具 - 需求文档</h1>
+
+<div class="info-box">
+<p><strong>版本</strong>：1.0.0 &nbsp;|&nbsp; <strong>日期</strong>：2026-04-17 &nbsp;|&nbsp; <strong>技术栈</strong>：Tauri 2 + Vue3 + TypeScript + Rust</p>
+<p><strong>目标平台</strong>：Windows 10/11、Ubuntu、macOS</p>
+</div>
+
+<div class="section">
+<h2>1. 项目概述</h2>
+
+<h3>1.1 产品定位</h3>
+<p>文件批量处理工具是一款<strong>轻量、高效、本地运行</strong>的桌面软件，面向文员、财务、电商运营、教师、小企业管理员等用户群体。核心目标是提供一键批量处理文件的能力，替代手工重复操作。</p>
+
+<h3>1.2 核心特性</h3>
+<ul>
+<li>启动快速、体积小巧、无网络依赖、不上传文件</li>
+<li>功能齐全、界面简洁、易于上手</li>
+<li>支持商业化授权与硬件绑定激活机制</li>
+<li>跨平台支持（Windows/Ubuntu/macOS）</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>2. 功能模块总览</h2>
+
+<table>
+<tr>
+<th>模块</th>
+<th>功能列表</th>
+<th>版本要求</th>
+<th>优先级</th>
+</tr>
+<tr>
+<td><strong>批量重命名</strong></td>
+<td>前缀/后缀/替换/编号/去除字符、预览、撤销</td>
+<td><span class="badge badge-basic">基础版</span></td>
+<td>必须</td>
+</tr>
+<tr>
+<td><strong>文本/CSV处理</strong></td>
+<td>替换/删空行/删关键词行/编码转换/合并/提取数据</td>
+<td><span class="badge badge-basic">基础版</span></td>
+<td>必须</td>
+</tr>
+<tr>
+<td><strong>Excel批量处理</strong></td>
+<td>合并/拆分/去重/格式转换/预览</td>
+<td><span class="badge badge-premium">高级版</span></td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>图片批量处理</strong></td>
+<td>压缩/缩放/格式转换/水印/旋转</td>
+<td><span class="badge badge-premium">高级版</span></td>
+<td>高</td>
+</tr>
+<tr>
+<td><strong>文件整理</strong></td>
+<td>分类/日期归档/删空目录/查重复文件</td>
+<td><span class="badge badge-basic">基础版</span></td>
+<td>中</td>
+</tr>
+<tr>
+<td><strong>系统设置</strong></td>
+<td>主题切换/授权激活/机器码/系统信息</td>
+<td>通用</td>
+<td>必须</td>
+</tr>
+</table>
+
+<div class="note">
+<p><strong>版本说明</strong>：基础版用户可使用重命名、文本处理、文件整理功能；高级版用户可使用全部功能（Excel处理、图片处理）。</p>
+</div>
+</div>
+
+<div class="section">
+<h2>3. 模块详细需求</h2>
+
+<h3>3.1 批量重命名 <span class="tag tag-primary">基础版</span></h3>
+
+<table>
+<tr><th>功能项</th><th>详细说明</th></tr>
+<tr><td>选择文件</td><td>支持单选/多选文件、选择文件夹，显示文件图标、名称、大小</td></tr>
+<tr><td>预览重命名</td><td>实时预览原文件名与新文件名对比</td></tr>
+<tr><td>添加前缀</td><td>在文件名开头添加指定文字</td></tr>
+<tr><td>添加后缀</td><td>在文件名（扩展名之前）添加指定文字</td></tr>
+<tr><td>替换文字</td><td>查找并替换文件名中的指定内容</td></tr>
+<tr><td>自动编号</td><td>支持4种编号模式：替换文件名(保留扩展名)、替换整个文件名、添加到后缀、添加到前缀</td></tr>
+<tr><td>去除字符</td><td>去除文件名中的指定字符（如空格）</td></tr>
+<tr><td>输出目录</td><td>可选输出到新目录，或直接覆盖原文件</td></tr>
+<tr><td>执行与撤销</td><td>执行重命名后支持撤销操作（恢复原文件名）</td></tr>
+</table>
+
+<p><strong>编号配置参数</strong>：</p>
+<ul>
+<li>起始编号（默认1）</li>
+<li>编号增量（默认1）</li>
+<li>数字位数（默认3，如001、002）</li>
+</ul>
+
+<h3>3.2 文本/CSV处理 <span class="tag tag-primary">基础版</span></h3>
+
+<table>
+<tr><th>操作</th><th>说明</th></tr>
+<tr><td>批量替换</td><td>在多个文件中查找并替换指定内容</td></tr>
+<tr><td>删除空行</td><td>批量删除文件中的空行，保留末尾换行符</td></tr>
+<tr><td>删除关键词行</td><td>批量删除包含指定关键词的行，支持多关键词（逗号分隔）</td></tr>
+<tr><td>编码转换</td><td>自动检测文件编码，支持转换为UTF-8、GBK、GB2312、BIG5等28种编码</td></tr>
+<tr><td>合并文件</td><td>将多个文本文件合并为一个文件</td></tr>
+<tr><td>提取数据</td><td>从文件中提取手机号、邮箱、URL，支持导出为CSV</td></tr>
+</ul>
+
+<p><strong>支持文件格式</strong>：txt、csv、json、xml、log、ini、md</p>
+
+<h3>3.3 Excel批量处理 <span class="tag tag-warning">高级版</span></h3>
+
+<table>
+<tr><th>操作</th><th>说明</th></tr>
+<tr><td>合并Excel</td><td>将多个Excel文件（xls/xlsx/csv）合并为一个，支持同表头自动归类</td></tr>
+<tr><td>按Sheet拆分</td><td>将多Sheet的Excel文件拆分为多个文件</td></tr>
+<tr><td>按行数拆分</td><td>按指定行数（如每1000行）拆分为多个文件，支持是否保留标题行</td></tr>
+<tr><td>删除重复行</td><td>去除Excel中的完全重复行</td></tr>
+<tr><td>格式转换</td><td>xlsx ↔ csv 互转</td></tr>
+<tr><td>数据预览</td><td>读取Excel内容并显示前20行数据</td></tr>
+</table>
+
+<p><strong>支持格式</strong>：xls、xlsx、xlsm、csv</p>
+
+<h3>3.4 图片批量处理 <span class="tag tag-warning">高级版</span></h3>
+
+<table>
+<tr><th>操作</th><th>说明</th></tr>
+<tr><td>压缩</td><td>调整JPEG质量压缩图片（1-100可调）</td></tr>
+<tr><td>缩放</td><td>按比例缩放（0.1-4倍），保持宽高比</td></tr>
+<tr><td>格式转换</td><td>在jpg、png、webp、bmp之间转换</td></tr>
+<tr><td>添加水印</td><td>添加文字水印，支持位置、透明度、颜色、字号、加粗、边距设置</td></tr>
+<tr><td>旋转</td><td>支持90°、180°、270°旋转</td></tr>
+</table>
+
+<p><strong>支持格式</strong>：jpg、jpeg、png、webp、bmp、gif</p>
+
+<h3>3.5 文件整理 <span class="tag tag-primary">基础版</span></h3>
+
+<table>
+<tr><th>操作</th><th>说明</th></tr>
+<tr><td>按后缀分类</td><td>按文件扩展名分类到图片/文档/视频/音频/压缩包等文件夹</td></tr>
+<tr><td>按日期归档</td><td>按文件修改日期归档，支持年月(2026-04)或日期(2026-04-17)格式</td></tr>
+<tr><td>删除空文件夹</td><td>递归扫描并删除空目录</td></tr>
+<tr><td>查找重复文件</td><td>按MD5哈希查找重复文件，支持设置最小文件大小，显示分组结果</td></tr>
+</table>
+
+<p><strong>文件分类规则</strong>：</p>
+<ul>
+<li>图片：jpg、jpeg、png、gif、bmp、webp、svg</li>
+<li>文档：doc、docx、pdf、txt、xls、xlsx、ppt、pptx、md、csv</li>
+<li>视频：mp4、avi、mkv、mov、wmv、flv</li>
+<li>音频：mp3、wav、flac、aac、ogg、m4a</li>
+<li>压缩包：zip、rar、7z、tar、gz</li>
+</ul>
+
+<h3>3.6 系统设置</h3>
+
+<table>
+<tr><th>功能</th><th>说明</th></tr>
+<tr><td>主题切换</td><td>支持亮色、暗色、跟随系统三种模式</td></tr>
+<tr><td>机器码显示</td><td>显示基于CPU+磁盘+主板信息的MD5哈希机器码</td></tr>
+<tr><td>激活码输入</td><td>输入激活码进行授权，支持回车键快捷激活</td></tr>
+<tr><td>版本信息</td><td>显示当前版本（基础版/高级版）及有效期</td></tr>
+<tr><td>系统信息</td><td>显示CPU型号、操作系统名称及版本</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>4. 商业化授权机制</h2>
+
+<h3>4.1 版本等级</h3>
+<table>
+<tr><th>版本</th><th>功能权限</th><th>设备数</th></tr>
+<tr><td><span class="badge badge-basic">基础版</span></td><td>批量重命名、文本处理、文件整理</td><td>无限制</td></tr>
+<tr><td><span class="badge badge-premium">高级版(premium)</span></td><td>全部功能（Excel处理、图片处理）</td><td>1台</td></tr>
+</table>
+
+<h3>4.2 硬件绑定</h3>
+<p>机器码由以下硬件信息拼接后取MD5生成：</p>
+<ul>
+<li>CPU信息（厂商+品牌）</li>
+<li>磁盘挂载点</li>
+<li>主板/机器ID</li>
+</ul>
+<p>格式示例：<code>AB12CD34-EF56GH78-IJ90KL12</code></p>
+
+<h3>4.3 激活码规则</h3>
+<ul>
+<li>激活码 = 机器码|版本号|有效期（经XOR加密+Base64编码）</li>
+<li>一个激活码绑定一台设备</li>
+<li>跨设备使用自动失败</li>
+<li>过期后自动降级为基础版</li>
+</ul>
+
+<h3>4.4 功能访问控制</h3>
+<pre>菜单项中高级功能（Excel处理、图片处理）默认灰显
+点击时提示"需要高级版本才能使用此功能，请先激活"
+跳转到系统设置页面</pre>
+</div>
+
+<div class="section">
+<h2>5. UI设计规范</h2>
+
+<h3>5.1 整体布局</h3>
+<pre>+------------------------------------------+
+|  LOGO    文件批量处理                    |
++--------+---------------------------------+
+|        |                                 |
+| 导航   |         功能操作区              |
+| 菜单   |   （拖拽/配置/预览/结果）        |
+|        |                                 |
+| 重命名 |                                 |
+| 文本   |                                 |
+| Excel  |                                 |
+| 图片   |                                 |
+| 整理   |                                 |
+| 设置   |                                 |
+|        +---------------------------------+
+|        |  日志区  |  进度环              |
++--------+---------------------------------+</pre>
+
+<h3>5.2 导航菜单</h3>
+<ul>
+<li>左侧固定导航，6个菜单项：批量重命名、文本处理、Excel处理、图片处理、文件整理、系统设置</li>
+<li>高级功能菜单项在未激活时显示半透明并禁用</li>
+</ul>
+
+<h3>5.3 主题支持</h3>
+<table>
+<tr><th>主题</th><th>说明</th></tr>
+<tr><td>亮色(light)</td><td>浅色背景，深色文字</td></tr>
+<tr><td>暗色(dark)</td><td>深色背景，浅色文字</td></tr>
+<tr><td>跟随系统(system)</td><td>自动检测系统主题偏好</td></tr>
+</table>
+
+<h3>5.4 组件规范</h3>
+<ul>
+<li>使用Element Plus作为UI组件库</li>
+<li>表单元素：Input、Select、RadioButton、Checkbox、InputNumber、Slider</li>
+<li>数据展示：Table（带边框、斑马纹）</li>
+<li>反馈组件：Message消息提示、Alert警告框、Tag标签、Progress进度环</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>6. 技术架构</h2>
+
+<h3>6.1 技术栈</h3>
+<table>
+<tr><th>层级</th><th>技术</th></tr>
+<tr><td>前端框架</td><td>Vue 3.5 + TypeScript + Vite</td></tr>
+<tr><td>状态管理</td><td>Pinia</td></tr>
+<tr><td>路由</td><td>Vue Router 4</td></tr>
+<tr><td>UI组件</td><td>Element Plus 2.4</td></tr>
+<tr><td>桌面框架</td><td>Tauri 2</td></tr>
+<tr><td>后端</td><td>Rust</td></tr>
+</table>
+
+<h3>6.2 Rust后端模块</h3>
+<table>
+<tr><th>模块</th><th>功能</th></tr>
+<tr><td>rename.rs</td><td>批量重命名核心逻辑</td></tr>
+<tr><td>text.rs</td><td>文本处理、编码转换、数据提取</td></tr>
+<tr><td>excel.rs</td><td>Excel读写、合并、拆分、去重</td></tr>
+<tr><td>image.rs</td><td>图片处理、缩放、旋转</td></tr>
+<tr><td>organize.rs</td><td>文件分类、日期归档、重复检测</td></tr>
+<tr><td>system.rs</td><td>系统信息、机器码、授权验证</td></tr>
+</table>
+
+<h3>6.3 主要依赖</h3>
+<pre>calamine - Excel文件读写
+rust_xlsxwriter - Excel文件写入
+image - 图片处理
+encoding_rs - 字符编码转换
+regex - 正则表达式
+md5 - MD5哈希计算
+walkdir - 目录遍历
+chrono - 日期时间处理
+sysinfo - 系统信息获取
+</pre>
+</div>
+
+<div class="section">
+<h2>7. 非功能需求</h2>
+
+<table>
+<tr><th>指标</th><th>要求</th></tr>
+<tr><td>启动速度</td><td>< 2秒</td></tr>
+<tr><td>打包体积</td><td>< 20MB（Windows exe）</td></tr>
+<tr><td>批量处理</td><td>支持1000+文件</td></tr>
+<tr><td>内存占用</td><td>运行期间 < 200MB</td></tr>
+<tr><td>中文支持</td><td>完整支持中文路径、中文文件名</td></tr>
+<tr><td>异常处理</td><td>文件被占用、权限不足等错误提示清晰</td></tr>
+<tr><td>日志记录</td><td>关键操作记录日志，支持调试输出</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>8. 验收标准</h2>
+
+<ol>
+<li>所有功能按需求实现并可正常运行</li>
+<li>激活码校验机制正确工作</li>
+<li>可成功打包为Windows exe可执行文件</li>
+<li>在Ubuntu环境下可编译、可运行</li>
+<li>界面交互符合预期，操作流畅</li>
+<li>无重大功能缺陷</li>
+<li>配置文件正确保存到AppData目录</li>
+</ol>
+</div>
+
+</body>
+</html>
